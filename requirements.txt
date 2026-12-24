@@ -1,0 +1,4 @@
+telethon==1.*
+cryptg
+hachoir
+yt-dlp[default]
