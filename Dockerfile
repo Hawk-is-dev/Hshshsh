@@ -1,8 +1,9 @@
-FROM python:3.12-slim
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
-COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY bot.py .
-CMD ["python", "bot.py"]
+FROM golang:1.26-alpine AS build
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 go build -o /bot ./cmd/bot
+
+FROM alpine:3.22
+RUN apk add --no-cache ca-certificates
+COPY --from=build /bot /bot
+CMD ["/bot"]

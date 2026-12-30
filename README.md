@@ -1,3 +1,8 @@
-# tg-video-bot
-Variables: BOT_TOKEN, OWNER_ID, API_ID, API_HASH (my.telegram.org se).
-Railway: New Project -> Deploy from GitHub repo -> Variables add karo.
+# Music Bot (Part 1)
+
+## Codespaces mein chalana
+    unzip music-bot.zip && cd music-bot
+    read -s -p "Bot token: " BOT_TOKEN && export BOT_TOKEN
+    go run ./cmd/bot
+
+Telegram par bot ko /start, /ping, /stats bhejo. Band karne ke liye Ctrl+C.
